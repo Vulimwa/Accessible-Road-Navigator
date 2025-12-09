@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report Hazard - ARN</title>
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://maplibre.org/maplibre-gl-js/v3.0.0/maplibre-gl.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg arn-navbar">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+          <span class="arn-logo">ARN</span> Accessible Roads Navigator
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-toggle="collapse"
+          data-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="map.html">Map</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="navigation.html">Navigation</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="dashboard.html">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="profile.html">Profile</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+      <h1 class="arn-title">Report Accessibility Hazard</h1>
+      <p class="lead">
+        Help improve road safety by reporting hazards, broken infrastructure, or
+        obstructions.
+      </p>
+
+      <div class="row">
+        <div class="col-md-6">
+          <form id="reportForm" class="arn-form">
+            <!-- Location Section -->
+            <div class="arn-card-header">
+              <h3>Location Details</h3>
+            </div>
+
+            <div class="form-group mt-3">
+              <label for="gpsLocation">GPS Location</label>
+              <div class="input-group">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="gpsLocation"
+                  placeholder="Auto-detecting..."
+                  readonly
+                  aria-label="GPS coordinates"
+                />
+                <div class="input-group-append">
+                  <button
+                    class="btn btn-outline-warning"
+                    id="updateGpsBtn"
+                    type="button"
+                  >
+                    >Update
+                  </button>
+                </div>
+              </div>
+              <small class="form-text text-muted"
+                >Your location will be captured automatically. You can adjust
+                the pin on the map.</small
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="streetAddress">Street Address</label>
+              <input
+                type="text"
+                class="form-control"
+                id="streetAddress"
+                placeholder="e.g., University Avenue"
+                aria-label="Street address"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="landmark">Landmark/Area</label>
+              <input
+                type="text"
+                class="form-control"
+                id="landmark"
+                placeholder="e.g., near City Hospital"
+                aria-label="Landmark or area"
+              />
+            </div>
+
+            <!-- Category & Severity -->
+            <div class="arn-card-header">
+              <h3>Issue Type</h3>
+            </div>
+
+            <div class="form-group mt-3">
+              <label for="category">Category</label>
+              <select
+                class="form-control"
+                id="category"
+                required
+                aria-label="Report category"
+              >
+                <option value="">Select Category</option>
+                <option value="missing_zebra">Missing Zebra Paint</option>
+                <option value="broken_bridge">Broken Bridge Steps</option>
+                <option value="damaged_ramp">Damaged Ramp</option>
+                <option value="blocked_walkway">
+                  Blocked Pedestrian Walkway
+                </option>
+                <option value="flooded_crossing">Flooded Crossing</option>
+                <option value="no_tactile_paving">No Tactile Paving</option>
+                <option value="fast_traffic">Fast-Moving Traffic</option>
+                <option value="poor_visibility">Poor Visibility</option>
+                <option value="accident">Accident</option>
+                <option value="other_hazard">Other Hazard</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="severity">Severity Level</label>
+              <select
+                class="form-control"
+                id="severity"
+                required
+                aria-label="Severity level"
+              >
+                <option value="">Select Severity</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+                <option value="critical">Critical - Emergency</option>
+              </select>
+            </div>
+
+            <!-- Description -->
+            <div class="arn-card-header">
+              <h3>Description</h3>
+            </div>
+
+            <div class="form-group mt-3">
+              <label for="description">Describe the Issue</label>
+              <textarea
+                class="form-control"
+                id="description"
+                rows="4"
+                placeholder="Provide detailed information about the hazard..."
+                required
+                aria-label="Description of the hazard"
+              ></textarea>
+              <small class="form-text text-muted"
+                >Be specific - mention what makes it unsafe, e.g., 'paint
+                completely worn off', 'debris blocking crossing'</small
+              >
+            </div>
+
+            <!-- Media Upload -->
+            <div class="arn-card-header mt-3">
+              <h3>Attach Media</h3>
+            </div>
+
+            <div class="form-group mt-3">
+              <label for="photoUpload">Photo</label>
+              <div class="custom-file">
+                <input
+                  type="file"
+                  class="custom-file-input"
+                  id="photoUpload"
+                  accept="image/*"
+                  aria-label="Upload photo"
+                />
+                <label class="custom-file-label" for="photoUpload"
+                  >Choose photo...</label
+                >
+              </div>
+              <small class="form-text text-muted"
+                >Max 2MB. Shows context of the issue.</small
+              >
+              <div id="photoPreview" class="mt-2" style="display: none">
+                <img
+                  id="previewImage"
+                  class="img-thumbnail"
+                  style="max-width: 200px; max-height: 200px"
+                  alt="Photo preview"
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="audioNote">Voice Note</label>
+              <div class="mb-2">
+                <button
+                  type="button"
+                  class="btn btn-outline-danger"
+                  id="recordBtn"
+                >
+                  Start Recording
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  id="stopRecordBtn"
+                  style="display: none"
+                >
+                  Stop
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  id="playRecordBtn"
+                  style="display: none"
+                >
+                  Play
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline-warning"
+                  id="recordBtn"
+                >
+                  Start Recording
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  id="stopRecordBtn"
+                  style="display: none"
+                >
+                  Stop
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  id="playRecordBtn"
+                  style="display: none"
+                >
+                  Play
+                </button>
+              </div>
+              <div
+                id="recordingStatus"
+                class="alert alert-info"
+                style="display: none"
+                role="status"
+                aria-live="polite"
+              ></div>
+              <small class="form-text text-muted"
+                >Record your observations for accessibility</small
+              >
+            </div>
+
+            <!-- Anonymous Option -->
+            <div class="form-check mt-3 mb-3">
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="anonymousReport"
+                aria-label="Report anonymously"
+              />
+              <label class="form-check-label" for="anonymousReport">
+                Report anonymously (your personal details won't be visible
+                publicly)
+              </label>
+            </div>
+
+            <!-- Submit -->
+            <div class="form-group">
+              <button type="submit" class="btn btn-arn btn-lg btn-block">
+                Submit Report
+              </button>
+            </div>
+
+            <div
+              id="submitMessage"
+              class="alert"
+              role="status"
+              aria-live="polite"
+              style="display: none"
+            ></div>
+          </form>
+        </div>
+
+        <!-- Map for Location Adjustment -->
+        <div class="col-md-6">
+          <div class="arn-card">
+            <div class="arn-card-header">
+              <h3>Adjust Location</h3>
+            </div>
+            <div class="map-container">
+              <div id="reportMap"></div>
+            </div>
+            <small class="form-text text-muted mt-2"
+              >Click on the map to adjust the report location or drag the
+              pin</small
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://maplibre.org/maplibre-gl-js/v3.0.0/maplibre-gl.js"></script>
+    <script src="js/report.js"></script>
+    <script src="js/accessibility.js"></script>
+  </body>
+</html>

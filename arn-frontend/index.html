@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Accessible Roads Navigator (ARN)</title>
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://maplibre.org/maplibre-gl-js/v3.0.0/maplibre-gl.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg arn-navbar">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="index.html">
+          <span class="arn-logo">ARN</span> Accessible Roads Navigator
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-toggle="collapse"
+          data-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="map.html">Map</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="report.html">Report</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="navigation.html">Navigation</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="dashboard.html">Dashboard</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="moderation.html">Moderation</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="profile.html">Profile</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="login.html">Login</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Carousel -->
+    <section class="arn-hero p-0">
+      <div id="arnHeroCarousel" class="carousel slide" data-ride="carousel">
+        <ol class="carousel-indicators">
+          <li
+            data-target="#arnHeroCarousel"
+            data-slide-to="0"
+            class="active"
+          ></li>
+          <li data-target="#arnHeroCarousel" data-slide-to="1"></li>
+          <li data-target="#arnHeroCarousel" data-slide-to="2"></li>
+        </ol>
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <img
+              src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"
+              class="d-block w-100"
+              alt="Urban crosswalk"
+              style="max-height: 420px; object-fit: cover"
+            />
+            <div
+              class="carousel-caption d-none d-md-block bg-white text-dark rounded p-3 shadow"
+            >
+              <h1 class="arn-title mb-2">Safe Roads for Everyone</h1>
+              <p class="arn-subtitle">
+                Navigate Kenya safely with audio guidance and crowdsourced
+                accessibility data.
+              </p>
+              <a href="map.html" class="btn btn-arn mr-2">View Map</a>
+              <a href="navigation.html" class="btn btn-arn-outline"
+                >Audio Navigation</a
+              >
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img
+              src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=900&q=80"
+              class="d-block w-100"
+              alt="City bridge"
+              style="max-height: 420px; object-fit: cover"
+            />
+            <div
+              class="carousel-caption d-none d-md-block bg-white text-dark rounded p-3 shadow"
+            >
+              <h1 class="arn-title mb-2">Accessible Infrastructure</h1>
+              <p class="arn-subtitle">
+                Discover footbridges, ramps, and safe crossings across the city.
+              </p>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img
+              src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=900&q=80"
+              class="d-block w-100"
+              alt="Community reporting"
+              style="max-height: 420px; object-fit: cover"
+            />
+            <div
+              class="carousel-caption d-none d-md-block bg-white text-dark rounded p-3 shadow"
+            >
+              <h1 class="arn-title mb-2">Community Driven</h1>
+              <p class="arn-subtitle">
+                Report hazards and help make roads safer for all.
+              </p>
+            </div>
+          </div>
+        </div>
+        <a
+          class="carousel-control-prev"
+          href="#arnHeroCarousel"
+          role="button"
+          data-slide="prev"
+        >
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+          <span class="sr-only">Previous</span>
+        </a>
+        <a
+          class="carousel-control-next"
+          href="#arnHeroCarousel"
+          role="button"
+          data-slide="next"
+        >
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+          <span class="sr-only">Next</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="arn-features py-5 bg-light">
+      <div class="container">
+        <h2 class="text-center arn-section-title mb-5">
+          What Makes ARN Unique?
+        </h2>
+        <div class="row">
+          <div class="col-md-3 mb-4">
+            <div class="arn-feature-card h-100 text-center p-4 shadow-sm">
+              <img
+                src="https://images.unsplash.com/photo-1465101178521-c1a9136a3b99?auto=format&fit=crop&w=400&q=80"
+                alt="Map"
+                class="mb-3 rounded"
+                style="width: 70px; height: 70px; object-fit: cover"
+              />
+              <h3>Infrastructure Map</h3>
+              <p class="mb-0">
+                Digital map of footbridges, crossings, and ramps across Kenya.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="arn-feature-card h-100 text-center p-4 shadow-sm">
+              <img
+                src="https://images.unsplash.com/photo-1502082553048-f009c37129b9?auto=format&fit=crop&w=400&q=80"
+                alt="Audio Navigation"
+                class="mb-3 rounded"
+                style="width: 70px; height: 70px; object-fit: cover"
+              />
+              <h3>Audio Navigation</h3>
+              <p class="mb-0">
+                Turn-by-turn voice guidance to the nearest safe crossing or
+                intersection.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="arn-feature-card h-100 text-center p-4 shadow-sm">
+              <img
+                src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=400&q=80"
+                alt="Reporting"
+                class="mb-3 rounded"
+                style="width: 70px; height: 70px; object-fit: cover"
+              />
+              <h3>Crowdsourced Reporting</h3>
+              <p class="mb-0">
+                Report hazards with photos and voice notes. Help improve road
+                safety.
+              </p>
+            </div>
+          </div>
+          <div class="col-md-3 mb-4">
+            <div class="arn-feature-card h-100 text-center p-4 shadow-sm">
+              <img
+                src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80"
+                alt="Dashboard"
+                class="mb-3 rounded"
+                style="width: 70px; height: 70px; object-fit: cover"
+              />
+              <h3>Planner Dashboard</h3>
+              <p class="mb-0">
+                Data-driven insights for planners to prioritize accessibility
+                improvements.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="arn-cta">
+      <div class="container text-center">
+        <h2>Ready to Navigate Safely?</h2>
+        <p>
+          Get started with ARN today and contribute to a more accessible Kenya
+        </p>
+        <a href="map.html" class="btn btn-arn btn-lg mt-3">Get Started Now</a>
+      </div>
+    </section>
+
+    <footer class="arn-footer">
+      <div class="container text-center">
+        <p>&copy; 2025 Accessible Roads Navigator. Built for accessibility.</p>
+      </div>
+    </footer>
+
+    <!-- Web Speech API integration -->
+    <script src="js/tts.js"></script>
+    <script src="js/stt.js"></script>
+    <script src="js/app.js"></script>
+
+    <!-- Web Speech API integration -->
+    <script src="js/speech.js"></script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+.env
+*.sqlite3
+*.db
+
+# Django
+/static/
+/media/
+*.log
+*.pot
+*.pyc
+
+# Node
+node_modules/
+
+# VSCode
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+Dockerfile
+docker-compose*
+.dockerignore
+
+# Nginx
+nginx*
+*.conf
+
+# Misc
+*.bak
+*.swp
+*.swo
+*.tmp
+*.orig
+.idea/
+*.venv/
+venv/
+env/    

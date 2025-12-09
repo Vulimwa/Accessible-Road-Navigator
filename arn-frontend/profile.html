@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Profile - ARN</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light arn-navbar">
+      <div class="container-fluid">
+        <a
+          class="navbar-brand"
+          href="index.html"
+          style="color: #ff6b35; font-weight: bold"
+          >🛣️ ARN</a
+        >
+        <button class="navbar-toggler" type="button" data-toggle="collapse">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse">
+          <div class="ml-auto">
+            <a href="map.html" class="btn btn-arn btn-sm mr-2">Map</a>
+            <a href="dashboard.html" class="btn btn-arn btn-sm mr-2"
+              >Dashboard</a
+            >
+            <button id="contrastBtn" class="btn btn-arn btn-sm mr-2">
+              🌗 Contrast
+            </button>
+            <a href="login.html" class="btn btn-arn btn-sm">Logout</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container mt-5" role="main">
+      <div class="row">
+        <div class="col-md-3">
+          <!-- Profile Sidebar -->
+          <div class="arn-card">
+            <div class="text-center mb-3">
+              <img
+                id="avatar"
+                src="https://via.placeholder.com/150"
+                alt="Profile Avatar"
+                class="rounded-circle"
+                style="
+                  width: 150px;
+                  height: 150px;
+                  object-fit: cover;
+                  border: 2px solid #ff6b35;
+                "
+              />
+              <h3 id="userName" class="mt-3">User Name</h3>
+              <p id="userRole" class="text-muted">Contributor</p>
+              <p id="userStats" style="font-size: 1.2rem">
+                <strong>Reports:</strong> <span id="reportCount">0</span><br />
+                <strong>Helpful Votes:</strong> <span id="voteCount">0</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-9">
+          <!-- Profile Tabs -->
+          <ul class="nav nav-tabs" role="tablist">
+            <li class="nav-item">
+              <a class="nav-link active" data-toggle="tab" href="#personal"
+                >Personal Info</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="tab" href="#settings"
+                >Settings</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="tab" href="#activity"
+                >Activity</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" data-toggle="tab" href="#security"
+                >Security</a
+              >
+            </li>
+          </ul>
+
+          <!-- Tab Content -->
+          <div class="tab-content mt-4">
+            <!-- Personal Info Tab -->
+            <div id="personal" class="tab-pane fade show active">
+              <div class="arn-card">
+                <h4>Personal Information</h4>
+                <form id="personalForm">
+                  <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input
+                      type="email"
+                      class="form-control"
+                      id="email"
+                      placeholder="your@email.com"
+                      readonly
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input
+                      type="tel"
+                      class="form-control"
+                      id="phone"
+                      placeholder="+254712345678"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="bio">Bio</label>
+                    <textarea
+                      class="form-control"
+                      id="bio"
+                      rows="4"
+                      placeholder="Tell us about yourself..."
+                    ></textarea>
+                  </div>
+                  <div class="form-group">
+                    <label for="county">County/Region</label>
+                    <select class="form-control" id="county">
+                      <option value="">Select your county</option>
+                      <option value="Nairobi">Nairobi</option>
+                      <option value="Mombasa">Mombasa</option>
+                      <option value="Kisumu">Kisumu</option>
+                      <option value="Nakuru">Nakuru</option>
+                      <option value="Eldoret">Eldoret</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="avatarUpload">Profile Picture</label>
+                    <input
+                      type="file"
+                      class="form-control-file"
+                      id="avatarUpload"
+                      accept="image/*"
+                    />
+                    <small class="form-text text-muted"
+                      >Max 5MB, JPG or PNG</small
+                    >
+                  </div>
+                  <button type="submit" class="btn btn-arn">
+                    Save Changes
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div id="settings" class="tab-pane fade">
+              <div class="arn-card">
+                <h4>User Preferences</h4>
+                <div class="form-group">
+                  <label for="language">Preferred Language</label>
+                  <select class="form-control" id="language">
+                    <option value="en">English</option>
+                    <option value="sw">Swahili</option>
+                  </select>
+                </div>
+                <div class="form-check mb-3">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    id="accessibilityMode"
+                  />
+                  <label class="form-check-label" for="accessibilityMode">
+                    Enable High Contrast Accessibility Mode
+                  </label>
+                </div>
+                <div class="form-check mb-3">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    id="voiceAssistant"
+                  />
+                  <label class="form-check-label" for="voiceAssistant">
+                    Enable Voice Assistant
+                  </label>
+                </div>
+                <div class="form-check mb-3">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    id="vibration"
+                  />
+                  <label class="form-check-label" for="vibration">
+                    Enable Vibration Alerts
+                  </label>
+                </div>
+                <h5 class="mt-4">Notifications</h5>
+                <div class="form-check mb-2">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    id="emailNotif"
+                  />
+                  <label class="form-check-label" for="emailNotif">
+                    Email notifications for report approvals
+                  </label>
+                </div>
+                <div class="form-check mb-2">
+                  <input
+                    type="checkbox"
+                    class="form-check-input"
+                    id="newFeatures"
+                  />
+                  <label class="form-check-label" for="newFeatures">
+                    Notify me about new features
+                  </label>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-arn mt-3"
+                  id="saveSettingsBtn"
+                >
+                  Save Preferences
+                </button>
+              </div>
+            </div>
+
+            <!-- Activity Tab -->
+            <div id="activity" class="tab-pane fade">
+              <div class="arn-card">
+                <h4>My Contributions</h4>
+                <div id="activityList">
+                  <p class="text-muted">Loading activity...</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Security Tab -->
+            <div id="security" class="tab-pane fade">
+              <div class="arn-card">
+                <h4>Security Settings</h4>
+                <h5 class="mt-4">Change Password</h5>
+                <form id="passwordForm">
+                  <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="currentPassword"
+                      placeholder="Enter current password"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="newPassword"
+                      placeholder="Enter new password"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input
+                      type="password"
+                      class="form-control"
+                      id="confirmPassword"
+                      placeholder="Confirm new password"
+                    />
+                  </div>
+                  <button type="submit" class="btn btn-arn">
+                    Update Password
+                  </button>
+                </form>
+                <hr />
+                <h5 class="mt-4">Account Management</h5>
+                <p>
+                  Want to delete your account? This action cannot be undone.
+                </p>
+                <button
+                  type="button"
+                  class="btn btn-outline-danger"
+                  id="deleteAccountBtn"
+                >
+                  Delete Account
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-5 bg-light py-4 text-center">
+      <p>&copy; 2025 Accessible Roads Navigator. All rights reserved.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/accessibility.js"></script>
+    <script>
+      let currentUser = null;
+
+      async function loadProfileData() {
+        try {
+          const token = ARN.getAuthToken();
+          if (!token) {
+            window.location.href = "login.html";
+            return;
+          }
+
+          const response = await ARN.apiCall("/users/me/");
+          currentUser = response;
+
+          document.getElementById("userName").textContent = response.username;
+          document.getElementById("userRole").textContent =
+            response.role.charAt(0).toUpperCase() + response.role.slice(1);
+          document.getElementById("email").value = response.email;
+          document.getElementById("phone").value = response.phone_number || "";
+          document.getElementById("reportCount").textContent =
+            response.profile?.reports_count || "0";
+          document.getElementById("voteCount").textContent =
+            response.profile?.helpful_votes || "0";
+
+          if (response.profile?.avatar) {
+            document.getElementById("avatar").src = response.profile.avatar;
+          }
+          if (response.profile?.bio) {
+            document.getElementById("bio").value = response.profile.bio;
+          }
+          if (response.profile?.county) {
+            document.getElementById("county").value = response.profile.county;
+          }
+
+          const lang = response.profile?.language || "en";
+          document.getElementById("language").value = lang;
+          ARN.i18n.setLanguage(lang);
+        } catch (error) {
+          console.error("Failed to load profile:", error);
+          alert("Failed to load profile. Redirecting to login...");
+          window.location.href = "login.html";
+        }
+      }
+
+      document
+        .getElementById("personalForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          try {
+            const formData = new FormData();
+            formData.append(
+              "phone_number",
+              document.getElementById("phone").value
+            );
+            formData.append("county", document.getElementById("county").value);
+
+            const bioField = document.getElementById("bio");
+            if (bioField.value) {
+              formData.append("bio", bioField.value);
+            }
+
+            const avatarFile = document.getElementById("avatarUpload").files[0];
+            if (avatarFile) {
+              const compressed = await ARN.Image.generateThumbnail(avatarFile);
+              formData.append("avatar", compressed);
+            }
+
+            const response = await ARN.apiCall(`/users/${currentUser.id}/`, {
+              method: "PATCH",
+              body: formData,
+            });
+
+            alert("Profile updated successfully!");
+            loadProfileData();
+          } catch (error) {
+            alert("Failed to update profile: " + error.message);
+          }
+        });
+
+      document
+        .getElementById("saveSettingsBtn")
+        .addEventListener("click", async () => {
+          try {
+            const lang = document.getElementById("language").value;
+            ARN.i18n.setLanguage(lang);
+            localStorage.setItem("userLanguage", lang);
+
+            const accessibilityMode =
+              document.getElementById("accessibilityMode").checked;
+            localStorage.setItem("highContrast", accessibilityMode);
+            if (accessibilityMode) {
+              document.documentElement.classList.add("arn-accessibility-mode");
+            } else {
+              document.documentElement.classList.remove(
+                "arn-accessibility-mode"
+              );
+            }
+
+            alert("Settings saved successfully!");
+          } catch (error) {
+            alert("Failed to save settings: " + error.message);
+          }
+        });
+
+      document
+        .getElementById("passwordForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const newPassword = document.getElementById("newPassword").value;
+          const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+          if (newPassword !== confirmPassword) {
+            alert("Passwords do not match!");
+            return;
+          }
+
+          if (newPassword.length < 8) {
+            alert("Password must be at least 8 characters long!");
+            return;
+          }
+
+          try {
+            await ARN.apiCall(`/users/${currentUser.id}/set_password/`, {
+              method: "POST",
+              body: JSON.stringify({
+                new_password: newPassword,
+              }),
+            });
+            alert("Password updated successfully!");
+            document.getElementById("passwordForm").reset();
+          } catch (error) {
+            alert("Failed to update password: " + error.message);
+          }
+        });
+
+      document
+        .getElementById("deleteAccountBtn")
+        .addEventListener("click", () => {
+          if (
+            confirm(
+              "Are you sure? This action cannot be undone. All your data will be deleted."
+            )
+          ) {
+            if (confirm('Type "delete" to confirm account deletion.')) {
+              const userInput = prompt('Type "delete" to confirm:');
+              if (userInput === "delete") {
+                ARN.apiCall(`/users/${currentUser.id}/`, { method: "DELETE" })
+                  .then(() => {
+                    alert("Account deleted. Redirecting...");
+                    ARN.setAuthToken(null);
+                    window.location.href = "index.html";
+                  })
+                  .catch((err) =>
+                    alert("Failed to delete account: " + err.message)
+                  );
+              }
+            }
+          }
+        });
+
+      // Initialize on load
+      document.addEventListener("DOMContentLoaded", () => {
+        loadProfileData();
+        document.getElementById("language").addEventListener("change", (e) => {
+          ARN.i18n.setLanguage(e.target.value);
+        });
+      });
+    </script>
+  </body>
+</html>

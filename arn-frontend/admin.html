@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel - ARN</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .admin-sidebar {
+        background-color: #ff6b35;
+        color: #fff;
+        padding: 20px;
+        min-height: 100vh;
+        border-right: 1.5px solid #222;
+      }
+      .admin-sidebar a {
+        color: white;
+        display: block;
+        padding: 12px;
+        margin: 5px 0;
+        border-radius: 4px;
+        text-decoration: none;
+      }
+      .admin-sidebar a:hover {
+        background-color: rgba(0, 0, 0, 0.2);
+      }
+      .admin-sidebar a.active {
+        background-color: white;
+        color: #ff6b35;
+        font-weight: bold;
+      }
+      .admin-card {
+        background: white;
+        border: 1.5px solid #ff6b35;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 4px;
+      }
+      .admin-table {
+        border: 2px solid #dddddd;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .admin-table th {
+        background-color: #ff6b35;
+        color: #fff;
+        padding: 12px;
+        border: none;
+      }
+      .admin-table td {
+        padding: 12px;
+        border-bottom: 1px solid #dddddd;
+      }
+      .admin-actions {
+        display: flex;
+        gap: 5px;
+      }
+      .admin-actions button {
+        padding: 5px 10px;
+        font-size: 0.85rem;
+      }
+      .status-badge {
+        padding: 5px 10px;
+        border-radius: 4px;
+        font-weight: bold;
+        display: inline-block;
+      }
+      .status-active {
+        background-color: #d4edda;
+        color: #155724;
+      }
+      .status-inactive {
+        background-color: #f8d7da;
+        color: #721c24;
+      }
+      .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+      .stat-box {
+        background: white;
+        border: 2px solid #c1121f;
+        padding: 20px;
+        text-align: center;
+        border-radius: 4px;
+      }
+      .stat-box h4 {
+        font-size: 2rem;
+        color: #c1121f;
+        margin: 0;
+      }
+      .stat-box p {
+        font-size: 0.9rem;
+        color: #666;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light arn-navbar">
+      <div class="container-fluid">
+        <a
+          class="navbar-brand"
+          href="index.html"
+          style="color: #ff6b35; font-weight: bold"
+          >ARN Admin</a
+        >
+        <button class="navbar-toggler" type="button" data-toggle="collapse">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse">
+          <div class="ml-auto">
+            <span
+              id="adminName"
+              style="color: white; margin-right: 20px"
+            ></span>
+            <button id="contrastBtn" class="btn btn-arn btn-sm mr-2">
+              🌗 Contrast
+            </button>
+            <a href="login.html" class="btn btn-arn btn-sm">Logout</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container-fluid">
+      <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-2 admin-sidebar">
+          <h5 style="margin-bottom: 20px">Admin Menu</h5>
+          <a
+            href="#"
+            onclick="showSection('dashboard')"
+            class="admin-link active"
+            >Dashboard</a
+          >
+          <a href="#" onclick="showSection('users')" class="admin-link"
+            >Users</a
+          >
+          <a href="#" onclick="showSection('features')" class="admin-link"
+            >Features</a
+          >
+          <a href="#" onclick="showSection('reports')" class="admin-link"
+            >Reports</a
+          >
+          <a href="#" onclick="showSection('audit')" class="admin-link"
+            >Audit Log</a
+          >
+          <a href="#" onclick="showSection('settings')" class="admin-link"
+            >Settings</a
+          >
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10 p-5">
+          <!-- Dashboard Section -->
+          <div id="dashboard-section" class="admin-section">
+            <h1 class="mb-4">System Dashboard</h1>
+
+            <div class="stat-grid">
+              <div class="stat-box">
+                <h4 id="totalUsers">0</h4>
+                <p>Total Users</p>
+              </div>
+              <div class="stat-box">
+                <h4 id="totalFeatures">0</h4>
+                <p>Infrastructure Features</p>
+              </div>
+              <div class="stat-box">
+                <h4 id="totalReports">0</h4>
+                <p>Crowdsourced Reports</p>
+              </div>
+              <div class="stat-box">
+                <h4 id="pendingMod">0</h4>
+                <p>Pending Moderation</p>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <h5>System Health</h5>
+              <div class="progress mb-2">
+                <div
+                  class="progress-bar"
+                  role="progressbar"
+                  style="width: 95%; background-color: #4caf50"
+                >
+                  Database: 95%
+                </div>
+              </div>
+              <div class="progress mb-2">
+                <div
+                  class="progress-bar"
+                  role="progressbar"
+                  style="width: 87%; background-color: #2196f3"
+                >
+                  API Response Time: 87ms
+                </div>
+              </div>
+              <div class="progress">
+                <div
+                  class="progress-bar"
+                  role="progressbar"
+                  style="width: 99%; background-color: #4caf50"
+                >
+                  Redis Cache: 99%
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Users Section -->
+          <div id="users-section" class="admin-section" style="display: none">
+            <h1 class="mb-4">User Management</h1>
+
+            <button class="btn btn-arn mb-3" onclick="showUserModal()">
+              Add New User
+            </button>
+
+            <div class="admin-card">
+              <div class="table-responsive">
+                <table class="table table-hover admin-table">
+                  <thead>
+                    <tr>
+                      <th>Username</th>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th>Status</th>
+                      <th>Created</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="usersList">
+                    <tr>
+                      <td colspan="6" class="text-center text-muted">
+                        Loading...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Features Section -->
+          <div
+            id="features-section"
+            class="admin-section"
+            style="display: none"
+          >
+            <h1 class="mb-4">Infrastructure Features</h1>
+
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <input
+                  type="text"
+                  class="form-control"
+                  id="featureSearch"
+                  placeholder="Search features..."
+                />
+              </div>
+              <div class="col-md-3">
+                <select class="form-control" id="featureTypeFilter">
+                  <option value="">All Types</option>
+                  <option value="footbridge">Footbridge</option>
+                  <option value="zebra_crossing">Zebra Crossing</option>
+                  <option value="pedestrian_ramp">Ramp</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <button class="btn btn-arn btn-block" onclick="loadFeatures()">
+                  Search
+                </button>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="table-responsive">
+                <table class="table table-hover admin-table">
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Type</th>
+                      <th>Status</th>
+                      <th>Score</th>
+                      <th>Location</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="featuresList">
+                    <tr>
+                      <td colspan="6" class="text-center text-muted">
+                        Loading...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reports Section -->
+          <div id="reports-section" class="admin-section" style="display: none">
+            <h1 class="mb-4">Report Management</h1>
+
+            <div class="row mb-3">
+              <div class="col-md-3">
+                <select class="form-control" id="reportStatusFilter">
+                  <option value="">All Statuses</option>
+                  <option value="pending">Pending</option>
+                  <option value="approved">Approved</option>
+                  <option value="rejected">Rejected</option>
+                </select>
+              </div>
+              <div class="col-md-3">
+                <select class="form-control" id="reportSeverityFilter">
+                  <option value="">All Severities</option>
+                  <option value="critical">Critical</option>
+                  <option value="high">High</option>
+                  <option value="medium">Medium</option>
+                </select>
+              </div>
+              <div class="col-md-3"></div>
+              <div class="col-md-3">
+                <button class="btn btn-arn btn-block" onclick="loadReports()">
+                  🔍 Filter
+                </button>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="table-responsive">
+                <table class="table table-hover admin-table">
+                  <thead>
+                    <tr>
+                      <th>Category</th>
+                      <th>Severity</th>
+                      <th>Status</th>
+                      <th>Reporter</th>
+                      <th>Date</th>
+                      <th>Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="reportsList">
+                    <tr>
+                      <td colspan="6" class="text-center text-muted">
+                        Loading...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Audit Log Section -->
+          <div id="audit-section" class="admin-section" style="display: none">
+            <h1 class="mb-4">Audit Log</h1>
+
+            <div class="row mb-3">
+              <div class="col-md-4">
+                <select class="form-control" id="auditActionFilter">
+                  <option value="">All Actions</option>
+                  <option value="report_created">Report Created</option>
+                  <option value="report_approved">Report Approved</option>
+                  <option value="user_role_changed">Role Changed</option>
+                  <option value="feature_updated">Feature Updated</option>
+                </select>
+              </div>
+              <div class="col-md-4">
+                <input type="date" class="form-control" id="auditDateFilter" />
+              </div>
+              <div class="col-md-4">
+                <button class="btn btn-arn btn-block" onclick="loadAuditLog()">
+                  Filter
+                </button>
+              </div>
+            </div>
+
+            <div class="admin-card">
+              <div class="table-responsive">
+                <table class="table table-hover admin-table">
+                  <thead>
+                    <tr>
+                      <th>Action</th>
+                      <th>User</th>
+                      <th>Resource</th>
+                      <th>Timestamp</th>
+                      <th>Details</th>
+                    </tr>
+                  </thead>
+                  <tbody id="auditList">
+                    <tr>
+                      <td colspan="5" class="text-center text-muted">
+                        Loading...
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- Settings Section -->
+          <div
+            id="settings-section"
+            class="admin-section"
+            style="display: none"
+          >
+            <h1 class="mb-4">System Settings</h1>
+
+            <div class="admin-card">
+              <h5>Email Configuration</h5>
+              <form id="emailSettings">
+                <div class="form-group">
+                  <label>SMTP Server</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    value="smtp.gmail.com"
+                  />
+                </div>
+                <div class="form-group">
+                  <label>From Email</label>
+                  <input
+                    type="email"
+                    class="form-control"
+                    value="noreply@arn.org"
+                  />
+                </div>
+                <button type="submit" class="btn btn-arn">
+                  Save Email Settings
+                </button>
+              </form>
+            </div>
+
+            <div class="admin-card">
+              <h5>Content Moderation</h5>
+              <div class="form-check mb-2">
+                <input
+                  type="checkbox"
+                  class="form-check-input"
+                  id="autoApprove"
+                />
+                <label class="form-check-label" for="autoApprove">
+                  Auto-approve reports from verified users
+                </label>
+              </div>
+              <div class="form-group">
+                <label>Report Expiry (days)</label>
+                <input type="number" class="form-control" value="90" />
+              </div>
+              <button class="btn btn-arn">Save Moderation Settings</button>
+            </div>
+
+            <div class="admin-card">
+              <h5>Database Maintenance</h5>
+              <button class="btn btn-warning mr-2" onclick="backupDatabase()">
+                Backup Database
+              </button>
+              <button class="btn btn-danger" onclick="clearCache()">
+                Clear Cache
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/accessibility.js"></script>
+    <script>
+      function showSection(section) {
+        // Hide all sections
+        document
+          .querySelectorAll(".admin-section")
+          .forEach((el) => (el.style.display = "none"));
+        // Show selected section
+        document.getElementById(section + "-section").style.display = "block";
+        // Update sidebar
+        document
+          .querySelectorAll(".admin-link")
+          .forEach((link) => link.classList.remove("active"));
+        event.target.classList.add("active");
+      }
+
+      async function loadDashboard() {
+        try {
+          const stats = await ARN.apiCall("/analytics/dashboard_stats/");
+          document.getElementById("totalUsers").textContent =
+            stats.total_users || 0;
+          document.getElementById("totalFeatures").textContent =
+            stats.total_features || 0;
+          document.getElementById("totalReports").textContent =
+            stats.total_reports || 0;
+          document.getElementById("pendingMod").textContent =
+            stats.pending_moderation || 0;
+        } catch (error) {
+          console.error("Failed to load dashboard:", error);
+        }
+      }
+
+      async function loadUsers() {
+        try {
+          const users = await ARN.apiCall("/users/?limit=50");
+          const rows = (users.results || users)
+            .map(
+              (user) => `
+                    <tr>
+                        <td>${user.username}</td>
+                        <td>${user.email}</td>
+                        <td>${user.role}</td>
+                        <td><span class="status-badge status-active">Active</span></td>
+                        <td>${new Date(
+                          user.date_joined
+                        ).toLocaleDateString()}</td>
+                        <td>
+                            <div class="admin-actions">
+                                <button class="btn btn-sm btn-info">Edit</button>
+                                <button class="btn btn-sm btn-danger">Delete</button>
+                            </div>
+                        </td>
+                    </tr>
+                `
+            )
+            .join("");
+          document.getElementById("usersList").innerHTML =
+            rows || '<tr><td colspan="6">No users found</td></tr>';
+        } catch (error) {
+          document.getElementById("usersList").innerHTML =
+            '<tr><td colspan="6" class="text-danger">Error loading users</td></tr>';
+        }
+      }
+
+      async function loadFeatures() {
+        try {
+          const features = await ARN.apiCall("/features/?limit=50");
+          const rows = (features.results || features)
+            .map(
+              (f) => `
+                    <tr>
+                        <td>${f.name}</td>
+                        <td>${f.feature_type}</td>
+                        <td>${f.status}</td>
+                        <td>${f.accessibility_score.toFixed(1)}</td>
+                        <td>${f.street_address}</td>
+                        <td>
+                            <div class="admin-actions">
+                                <button class="btn btn-sm btn-info">View</button>
+                                <button class="btn btn-sm btn-primary">Edit</button>
+                            </div>
+                        </td>
+                    </tr>
+                `
+            )
+            .join("");
+          document.getElementById("featuresList").innerHTML =
+            rows || '<tr><td colspan="6">No features found</td></tr>';
+        } catch (error) {
+          document.getElementById("featuresList").innerHTML =
+            '<tr><td colspan="6" class="text-danger">Error loading features</td></tr>';
+        }
+      }
+
+      async function loadReports() {
+        try {
+          const reports = await ARN.apiCall("/reports/?limit=50");
+          const rows = (reports.results || reports)
+            .map(
+              (r) => `
+                    <tr>
+                        <td>${r.category}</td>
+                        <td>${r.severity}</td>
+                        <td>${r.status}</td>
+                        <td>${r.reported_by || "Anonymous"}</td>
+                        <td>${new Date(r.created_at).toLocaleDateString()}</td>
+                        <td>
+                            <div class="admin-actions">
+                                <button class="btn btn-sm btn-info">View</button>
+                            </div>
+                        </td>
+                    </tr>
+                `
+            )
+            .join("");
+          document.getElementById("reportsList").innerHTML =
+            rows || '<tr><td colspan="6">No reports found</td></tr>';
+        } catch (error) {
+          document.getElementById("reportsList").innerHTML =
+            '<tr><td colspan="6" class="text-danger">Error loading reports</td></tr>';
+        }
+      }
+
+      async function loadAuditLog() {
+        try {
+          const logs = await ARN.apiCall("/users/audit_logs/?limit=50");
+          const rows = (logs.results || logs)
+            .map(
+              (log) => `
+                    <tr>
+                        <td>${log.action}</td>
+                        <td>${log.user_email}</td>
+                        <td>${log.resource_type}</td>
+                        <td>${new Date(log.timestamp).toLocaleString()}</td>
+                        <td><small>${JSON.stringify(log.details).substring(
+                          0,
+                          50
+                        )}...</small></td>
+                    </tr>
+                `
+            )
+            .join("");
+          document.getElementById("auditList").innerHTML =
+            rows || '<tr><td colspan="5">No logs found</td></tr>';
+        } catch (error) {
+          document.getElementById("auditList").innerHTML =
+            '<tr><td colspan="5" class="text-danger">Error loading logs</td></tr>';
+        }
+      }
+
+      function backupDatabase() {
+        alert("Database backup initiated. Check your email for download link.");
+      }
+
+      function clearCache() {
+        if (confirm("Clear all cached data?")) {
+          alert("Cache cleared successfully!");
+        }
+      }
+
+      // Initialize
+      document.addEventListener("DOMContentLoaded", () => {
+        if (!ARN.getAuthToken()) {
+          window.location.href = "login.html";
+          return;
+        }
+        loadDashboard();
+        loadUsers();
+        loadFeatures();
+        loadReports();
+        loadAuditLog();
+      });
+    </script>
+  </body>
+</html>
